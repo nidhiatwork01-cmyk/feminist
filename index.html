@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feminism in Corporate Culture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 0.6s ease-out;
+        }
+        
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #667eea;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal-content {
+            position: relative;
+            background: white;
+            margin: 5% auto;
+            padding: 0;
+            width: 90%;
+            max-width: 700px;
+            border-radius: 16px;
+            animation: slideUp 0.4s ease;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .progress-bar {
+            width: 0;
+            transition: width 1s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold gradient-text">FemCorp</h1>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-purple-600 font-medium">Home</a>
+                    <a href="#benefits" class="nav-link text-gray-700 hover:text-purple-600 font-medium">Benefits</a>
+                    <a href="#literature" class="nav-link text-gray-700 hover:text-purple-600 font-medium">Literature</a>
+                    <a href="#stats" class="nav-link text-gray-700 hover:text-purple-600 font-medium">Statistics</a>
+                </div>
+                <button id="menuBtn" class="md:hidden text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden fixed top-16 left-0 right-0 bg-white shadow-lg z-40">
+        <div class="px-4 py-4 space-y-3">
+            <a href="#home" class="block text-gray-700 hover:text-purple-600 font-medium">Home</a>
+            <a href="#benefits" class="block text-gray-700 hover:text-purple-600 font-medium">Benefits</a>
+            <a href="#literature" class="block text-gray-700 hover:text-purple-600 font-medium">Literature</a>
+            <a href="#stats" class="block text-gray-700 hover:text-purple-600 font-medium">Statistics</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 px-4 bg-gradient-to-br from-purple-50 to-blue-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center fade-in">
+                <h2 class="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+                    Empowering Workplaces Through
+                    <span class="gradient-text">Feminist Principles</span>
+                </h2>
+                <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+                    Discover how feminist literature and inclusive practices create stronger, more innovative, and more profitable organizations.
+                </p>
+                <button onclick="scrollToSection('benefits')" class="bg-gradient-to-r from-purple-600 to-blue-600 text-white px-8 py-4 rounded-full font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+                    Explore the Benefits
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="py-20 px-4">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-4">Corporate Benefits</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+                Organizations embracing feminist principles see measurable improvements across all metrics
+            </p>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Increased Innovation</h3>
+                    <p class="text-gray-600">Diverse perspectives lead to creative problem-solving and breakthrough innovations that drive competitive advantage.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Better Talent Retention</h3>
+                    <p class="text-gray-600">Inclusive environments attract top talent and reduce costly turnover, creating stable high-performing teams.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Higher Profitability</h3>
+                    <p class="text-gray-600">Companies with diverse leadership consistently outperform competitors in revenue growth and profitability.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Literature Section -->
+    <section id="literature" class="py-20 px-4 bg-gray-100">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-4">Essential Feminist Literature</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+                Foundational texts that inform progressive corporate practices
+            </p>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover cursor-pointer" onclick="openModal('modal1')">
+                    <div class="h-48 bg-gradient-to-br from-purple-400 to-pink-400 flex items-center justify-center">
+                        <svg class="w-20 h-20 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Lean In</h3>
+                        <p class="text-sm text-gray-600 mb-4">Sheryl Sandberg</p>
+                        <p class="text-gray-600 text-sm">Exploring women's leadership and ambition in the workplace.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover cursor-pointer" onclick="openModal('modal2')">
+                    <div class="h-48 bg-gradient-to-br from-blue-400 to-indigo-400 flex items-center justify-center">
+                        <svg class="w-20 h-20 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">The Second Shift</h3>
+                        <p class="text-sm text-gray-600 mb-4">Arlie Hochschild</p>
+                        <p class="text-gray-600 text-sm">Understanding work-life balance and domestic labor division.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover cursor-pointer" onclick="openModal('modal3')">
+                    <div class="h-48 bg-gradient-to-br from-green-400 to-teal-400 flex items-center justify-center">
+                        <svg class="w-20 h-20 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Bad Feminist</h3>
+                        <p class="text-sm text-gray-600 mb-4">Roxane Gay</p>
+                        <p class="text-gray-600 text-sm">Essays on culture, gender, and modern feminism's complexities.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl overflow-hidden shadow-lg card-hover cursor-pointer" onclick="openModal('modal4')">
+                    <div class="h-48 bg-gradient-to-br from-yellow-400 to-orange-400 flex items-center justify-center">
+                        <svg class="w-20 h-20 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"></path>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Invisible Women</h3>
+                        <p class="text-sm text-gray-600 mb-4">Caroline Criado Perez</p>
+                        <p class="text-gray-600 text-sm">Data bias in a world designed for men and its workplace impact.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section id="stats" class="py-20 px-4">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold text-center text-gray-900 mb-12">Impact by the Numbers</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="stat-card text-white p-8 rounded-2xl text-center">
+                    <div class="text-5xl font-bold mb-2" data-count="35">0</div>
+                    <p class="text-lg">% Higher Revenue Growth</p>
+                </div>
+                
+                <div class="stat-card text-white p-8 rounded-2xl text-center">
+                    <div class="text-5xl font-bold mb-2" data-count="21">0</div>
+                    <p class="text-lg">% More Profitability</p>
+                </div>
+                
+                <div class="stat-card text-white p-8 rounded-2xl text-center">
+                    <div class="text-5xl font-bold mb-2" data-count="70">0</div>
+                    <p class="text-lg">% Better Decision Making</p>
+                </div>
+                
+                <div class="stat-card text-white p-8 rounded-2xl text-center">
+                    <div class="text-5xl font-bold mb-2" data-count="45">0</div>
+                    <p class="text-lg">% Higher Employee Satisfaction</p>
+                </div>
+            </div>
+
+            <!-- Progress Bars -->
+            <div class="bg-white p-8 rounded-2xl shadow-lg">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Implementation Progress</h3>
+                
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-700 font-medium">Equal Pay Policies</span>
+                            <span class="text-purple-600 font-bold">85%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="progress-bar bg-gradient-to-r from-purple-600 to-blue-600 h-3 rounded-full" data-width="85"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-700 font-medium">Parental Leave Programs</span>
+                            <span class="text-purple-600 font-bold">72%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="progress-bar bg-gradient-to-r from-purple-600 to-blue-600 h-3 rounded-full" data-width="72"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-700 font-medium">Mentorship Initiatives</span>
+                            <span class="text-purple-600 font-bold">68%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="progress-bar bg-gradient-to-r from-purple-600 to-blue-600 h-3 rounded-full" data-width="68"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-700 font-medium">Flexible Work Arrangements</span>
+                            <span class="text-purple-600 font-bold">91%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="progress-bar bg-gradient-to-r from-purple-600 to-blue-600 h-3 rounded-full" data-width="91"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+            <h3 class="text-3xl font-bold mb-4 gradient-text">FemCorp</h3>
+            <p class="text-gray-400 mb-6">Building equitable workplaces for a better future</p>
+            <div class="flex justify-center space-x-6">
+                <a href="#" class="text-gray-400 hover:text-white transition-colors">About</a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors">Resources</a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors">Contact</a>
+            </div>
+            <p class="text-gray-500 text-sm mt-8">© 2024 FemCorp. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="modal1" class="modal">
+        <div class="modal-content">
+            <div class="bg-gradient-to-br from-purple-400 to-pink-400 p-8 text-white rounded-t-2xl">
+                <button onclick="closeModal('modal1')" class="float-right text-white text-3xl hover:text-gray-200">&times;</button>
+                <h3 class="text-3xl font-bold mb-2">Lean In</h3>
+                <p class="text-lg">by Sheryl Sandberg</p>
+            </div>
+            <div class="p-8">
+                <p class="text-gray-700 mb-4">A powerful examination of what women can do to help themselves and make the workplace more equitable for all.</p>
+                <h4 class="font-bold text-gray-900 mb-2">Key Takeaways:</h4>
+                <ul class="list-disc list-inside text-gray-700 space-y-2">
+                    <li>Encourages women to pursue leadership opportunities</li>
+                    <li>Addresses systemic barriers in corporate culture</li>
+                    <li>Promotes mentorship and sponsorship programs</li>
+                    <li>Advocates for work-life integration strategies</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal2" class="modal">
+        <div class="modal-content">
+            <div class="bg-gradient-to-br from-blue-400 to-indigo-400 p-8 text-white rounded-t-2xl">
+                <button onclick="closeModal('modal2')" class="float-right text-white text-3xl hover:text-gray-200">&times;</button>
+                <h3 class="text-3xl font-bold mb-2">The Second Shift</h3>
+                <p class="text-lg">by Arlie Hochschild</p>
+            </div>
+            <div class="p-8">
+                <p class="text-gray-700 mb-4">Groundbreaking research on how working women manage both career responsibilities and domestic labor.</p>
+                <h4 class="font-bold text-gray-900 mb-2">Key Insights:</h4>
+                <ul class="list-disc list-inside text-gray-700 space-y-2">
+                    <li>Documents the unequal distribution of household work</li>
+                    <li>Explores impact on career advancement</li>
+                    <li>Informs corporate policies on work-life balance</li>
+                    <li>Highlights need for supportive workplace cultures</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal3" class="modal">
+        <div class="modal-content">
+            <div class="bg-gradient-to-br from-green-400 to-teal-400 p-8 text-white rounded-t-2xl">
+                <button onclick="closeModal('modal3')" class="float-right text-white text-3xl hover:text-gray-200">&times;</button>
+                <h3 class="text-3xl font-bold mb-2">Bad Feminist</h3>
+                <p class="text-lg">by Roxane Gay</p>
+            </div>
+            <div class="p-8">
+                <p class="text-gray-700 mb-4">A collection of essays exploring the complexities of feminism in contemporary culture and workplace dynamics.</p>
+                <h4 class="font-bold text-gray-900 mb-2">Corporate Relevance:</h4>
+                <ul class="list-disc list-inside text-gray-700 space-y-2">
+                    <li>Embraces imperfection in diversity initiatives</li>
+                    <li>Addresses intersectionality in the workplace</li>
+                    <li>Promotes authentic inclusive practices</li>
+                    <li>Challenges performative corporate feminism</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal4" class="modal">
+        <div class="modal-content">
+            <div class="bg-gradient-to-br from-yellow-400 to-orange-400 p-8 text-white rounded-t-2xl">
+                <button onclick="closeModal('modal4')" class="float-right text-white text-3xl hover:text-gray-200">&times;</button>
+                <h3 class="text-3xl font-bold mb-2">Invisible Women</h3>
+                <p class="text-lg">by Caroline Criado Perez</p>
+            </div>
+            <div class="p-8">
+                <p class="text-gray-700 mb-4">Exposes data bias in workplace design, policies, and decision-making that disadvantages women.</p>
+                <h4 class="font-bold text-gray-900 mb-2">Business Applications:</h4>
+                <ul class="list-disc list-inside text-gray-700 space-y-2">
+                    <li>Reveals gender data gaps in corporate analytics</li>
+                    <li>Informs product design and development</li>
+                    <li>Improves workplace safety and ergonomics</li>
+                    <li>Drives data-informed diversity initiatives</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

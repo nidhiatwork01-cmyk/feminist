@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="refresh" content="5"
+  charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FemCorp - Simplified</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50">
+
+<!-- Navbar -->
+<nav class="bg-white shadow w-full fixed top-0 left-0">
+  <div class="max-w-6xl mx-auto px-4 flex justify-between items-center h-14">
+    <h1 class="text-xl font-bold text-purple-600">FemCorp</h1>
+    <div class="space-x-6 hidden md:flex">
+      <a href="#home" class="text-gray-700 hover:text-purple-600">Home</a>
+      <a href="#benefits" class="text-gray-700 hover:text-purple-600">Benefits</a>
+      <a href="#progress" class="text-gray-700 hover:text-purple-600">Progress</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="home" class="pt-28 pb-16 text-center px-4">
+  <h2 class="text-4xl font-bold text-gray-900 mb-4">
+    Feminism in Corporate Culture
+  </h2>
+  <p class="text-gray-600 max-w-2xl mx-auto">
+    Inclusive workplaces build stronger, more innovative organizations.
+  </p>
+</section>
+
+<!-- Benefits -->
+<section id="benefits" class="max-w-6xl mx-auto px-4 py-14">
+  <h3 class="text-3xl font-bold text-center mb-10">Benefits</h3>
+
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="bg-white rounded-xl p-6 shadow">
+      <h4 class="text-xl font-semibold mb-2">Innovation</h4>
+      <p class="text-gray-600 text-sm">Diverse teams solve problems creatively.</p>
+    </div>
+
+    <div class="bg-white rounded-xl p-6 shadow">
+      <h4 class="text-xl font-semibold mb-2">Retention</h4>
+      <p class="text-gray-600 text-sm">Inclusive cultures keep employees motivated.</p>
+    </div>
+
+    <div class="bg-white rounded-xl p-6 shadow">
+      <h4 class="text-xl font-semibold mb-2">Profitability</h4>
+      <p class="text-gray-600 text-sm">Diverse leadership drives business growth.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Progress Bars -->
+<section id="progress" class="max-w-6xl mx-auto px-4 py-14">
+  <h3 class="text-3xl font-bold text-center mb-10">Implementation Progress</h3>
+
+  <div class="space-y-6">
+
+    <div>
+      <div class="flex justify-between mb-1">
+        <span>Equal Pay Policies</span><span>80%</span>
+      </div>
+      <div class="w-full bg-gray-200 h-2 rounded">
+        <div class="progress h-2 bg-purple-500 rounded" data-width="80"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="flex justify-between mb-1">
+        <span>Mentorship</span> <span>65%</span>
+      </div>
+      <div class="w-full bg-gray-200 h-2 rounded">
+        <div class="progress h-2 bg-purple-500 rounded" data-width="65"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="flex justify-between mb-1">
+        <span>Flexible Work</span> <span>90%</span>
+      </div>
+      <div class="w-full bg-gray-200 h-2 rounded">
+        <div class="progress h-2 bg-purple-500 rounded" data-width="90"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-gray-300 text-center py-6">
+  <p class="font-semibold">FemCorp © 2024</p>
+</footer>
+
+<script>
+  // Simple animation to fill bars
+  const bars = document.querySelectorAll(".progress");
+  bars.forEach((bar) => {
+    const width = bar.getAttribute("data-width");
+    bar.style.width = width + "%";
+  });
+</script>
+
+</body>
+</html>
